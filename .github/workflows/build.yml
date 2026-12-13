@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # Modified by yigemingzii, September 2026 - build and verify the Minecraft 26.3 module.
+# Modified by yigemingzii, December 2026 - build and verify the Minecraft 26.4 module.
 name: Build
 
 on:
@@ -116,7 +117,7 @@ jobs:
 
       - name: Prepare dependencies
         run: |
-          mkdir -p lib versions/26.1.2 versions/26.2 versions/26.3
+          mkdir -p lib versions/26.1.2 versions/26.2 versions/26.3 versions/26.4
           if [ ! -f versions/26.1.2/paper-26.1.2.jar ]; then
             curl -sL -o lib/paper-26.1.2-server.jar \
               "https://fill-data.papermc.io/v1/objects/1d70b1dab9cf4a6de615209a536f3a45a2186240253c428213ce2188ab95e5f7/paper-26.1.2-74.jar"
@@ -133,6 +134,14 @@ jobs:
             echo "2b77166ee61886a9bc9ab33dc9e4847fa3538b36d9ba6e5f2fa7ed90973aa748  lib/paper-26.3-server.jar" | sha256sum -c -
             $JDK25_HOME/bin/java -jar lib/paper-26.3-server.jar --help
           fi
+          if [ ! -f versions/26.4/paper-26.4.jar ]; then
+            sha256=f0904dab9d0c12cf3880fb95021337aa1a0d58ac77c3474c14b7df60d17b414f
+            curl -fSL -o lib/paper-26.4-server.jar \
+              "https://fill-data.papermc.io/v1/objects/$sha256/paper-26.4-65.jar"
+            echo "$sha256  lib/paper-26.4-server.jar" | sha256sum -c -
+            $JDK25_HOME/bin/java -jar lib/paper-26.4-server.jar --help
+          fi
+          test -f versions/26.4/paper-26.4.jar
           test -f versions/26.3/paper-26.3.jar
           test -f versions/26.1.2/paper-26.1.2.jar
           test -f versions/26.2/paper-26.2.jar
@@ -152,7 +161,7 @@ jobs:
       - name: Install 26.x modules (JDK 25)
         run: |
           export JAVA_HOME=$JDK25_HOME
-          mvn install -pl fakeplayer-v26_1_2,fakeplayer-v26_2,fakeplayer-v26_3 -Drevision=${{ env.REVISION }} -DskipTests --no-transfer-progress
+          mvn install -pl fakeplayer-v26_1_2,fakeplayer-v26_2,fakeplayer-v26_3,fakeplayer-v26_4 -Drevision=${{ env.REVISION }} -DskipTests --no-transfer-progress
 
       - name: Package final jar (shade)
         run: |
@@ -163,6 +172,7 @@ jobs:
           JAR="target/fakeplayer-${REVISION}.jar"
           test -f "$JAR"
           jar tf "$JAR" > target/fakeplayer-contents.txt
+          unzip -p "$JAR" META-INF/services/io.github.hello09x.fakeplayer.api.spi.NMSBridge | grep -Fx 'io.github.hello09x.fakeplayer.v26_4.spi.NMSBridgeImpl'
           for entry in \
             io/github/hello09x/devtools/core/utils/Exceptions.class \
             com/google/inject/Guice.class \
@@ -173,6 +183,7 @@ jobs:
             io/github/hello09x/fakeplayer/v26_1_2/spi/NMSBridgeImpl.class \
             io/github/hello09x/fakeplayer/v26_2/spi/NMSBridgeImpl.class \
             io/github/hello09x/fakeplayer/v26_3/spi/NMSBridgeImpl.class \
+            io/github/hello09x/fakeplayer/v26_4/spi/NMSBridgeImpl.class \
             message/message.properties \
             message/message_zh.properties \
             META-INF/LICENSE.txt \

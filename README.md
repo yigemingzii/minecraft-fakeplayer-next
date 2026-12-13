@@ -7,6 +7,7 @@
   - Documented the fake player inventory GUI
   - Documented PacketEvents spawn-kick protection
   - Added experimental Minecraft 26.3 support
+  - Added experimental Minecraft 26.4 support
 -->
 # Minecraft FakePlayer Next
 
@@ -19,6 +20,7 @@ English | [简体中文](README_zh.md)
 This is a server side plugin inspired by [Carpet-Mod](https://github.com/gnembon/fabric-carpet) for Minecraft `1.20.x`, `1.21.x` and `26.x`.
 
 Recent supported releases include Minecraft `1.21.10`, `1.21.11`, `26.1.2`, and `26.2`. Paper 26.2 support currently targets build 68 Beta. Minecraft `26.3` support targets Paper build 41 Alpha.
+Experimental Minecraft `26.4` support targets Paper build 65 Alpha (Java 25). CommandAPI compatibility on `26.4` has not yet been verified.
 
 [Click me](https://youtu.be/NePaDz-P5nI) to visit a demo video.
 

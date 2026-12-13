@@ -9,7 +9,7 @@
   - Added licensing, contributor, and source repository metadata
   - Updated project identity and repository URL after leaving the fork network
   - Added Minecraft 1.21.11 and 26.2 modules
-  - Added Minecraft 26.3 module
+  - Added Minecraft 26.3 and 26.4 modules
   - Added the Bukkit inventory GUI and bumped the release to 0.4.2
   - Fixed spawning fake players being kicked by PacketEvents and bumped the release to 0.4.3
   - Fixed OpenInv inventory container desynchronization and bumped the release to 0.4.4
@@ -85,6 +85,7 @@
         <module>fakeplayer-v26_1_2</module>
         <module>fakeplayer-v26_2</module>
         <module>fakeplayer-v26_3</module>
+        <module>fakeplayer-v26_4</module>
     </modules>
 
     <properties>
